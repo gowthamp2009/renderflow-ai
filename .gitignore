@@ -1,0 +1,13 @@
+node_modules/
+web/node_modules/
+web/dist/
+data/
+*.log
+# keep the archived test evidence linked from the docs
+!docs/*.log
+.DS_Store
+.env
+.env.local
+web/.vite/
+skill-src/
+*.part

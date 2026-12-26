@@ -1,0 +1,15 @@
+﻿const BASE = 'http://127.0.0.1:8787';
+const j = async (m, p, b) => { const r = await fetch(BASE + p, { method: m, headers: b ? { 'Content-Type': 'application/json' } : undefined, body: b ? JSON.stringify(b) : undefined }); return { status: r.status, data: await r.json().catch(() => ({})) }; };
+const t0 = Date.now();
+const p = await j('POST', '/api/projects', { name: 'Why Does Your Stomach Growl?', style: 'inside-out', script: "What happens if your stomach growls in a quiet room?\nThat rumble is called borborygmi, and it is just gas and liquid moving through your gut.\nYour intestines squeeze in waves all day long to push food along.\nWhen your stomach is empty, those waves echo through the empty space.\nSo the growl is not hunger itself. It is your gut cleaning house, and it happens even when you are not hungry." });
+console.log('project', p.status, p.data.project?.id);
+const id = p.data.project.id;
+let a = await j('POST', `/api/projects/${id}/analyze`, { provider: 'auto' });
+console.log('analyze', a.status, ((Date.now() - t0) / 1000).toFixed(1) + 's', JSON.stringify(a.data.meta));
+if (a.data.analysis) console.log('  topic:', a.data.analysis.topic, '| tone:', a.data.analysis.tone, '| keywords:', (a.data.analysis.keywords || []).join(', '), '| beats:', (a.data.analysis.beats || []).join(' / '));
+else console.log('  err:', JSON.stringify(a.data).slice(0, 400));
+const t1 = Date.now();
+let s = await j('POST', `/api/projects/${id}/plan`, { provider: 'auto' });
+console.log('plan', s.status, ((Date.now() - t1) / 1000).toFixed(1) + 's', JSON.stringify(s.data.storyboard?.scenesMeta), s.data.warnings);
+for (const sc of s.data.storyboard?.scenes || []) console.log(`  #${sc.line + 1} ${sc.archetype} | pill="${sc.pill}" label="${sc.label}" keyword="${sc.keyword}" note="${sc.note}"`);
+console.log('projectId', id);

@@ -1,0 +1,29 @@
+﻿
+RenderFlow AI ΓÇö setup check
+System: AMD Ryzen 3 7320U with Radeon Graphics ┬╖ 8 threads ┬╖ 7.2 GB RAM (1.3 GB free) ┬╖ win32/x64 ┬╖ v26.15.0
+
+Runtime:
+ [  OK  ] Node.js ΓëÑ 22.12 ΓÇö v26.15.0
+ [  OK  ] node:sqlite ΓÇö node:sqlite available in-memory
+Project:
+ [  OK  ] Engine: engine/faceless-shorts ΓÇö D:\skydive\engine\faceless-shorts
+ [  OK  ] Six style examples ΓÇö 6/6: deep-dive, night-file, inside-out, stick-story, paper-atlas, tall-tale
+ [  OK  ] web/node_modules installed ΓÇö web/node_modules
+ [  OK  ] web/dist production build ΓÇö 1.3 kB index.html
+ [ warn ] .env file (optional) ΓÇö no .env ΓÇö defaults are used
+          fix: Optional: copy .env.example to .env
+Rendering:
+ [  OK  ] Chrome / Chromium (headless frame capture) ΓÇö C:/Program Files/Google/Chrome/Application/chrome.exe
+ [  OK  ] ffmpeg ΓÇö ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ [  OK  ] ffprobe ΓÇö ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+ [  OK  ] Python 3 (voice / subtitles / mix) ΓÇö Python 3.11.18 ΓÇö C:\Users\<user>\.faceless-shorts\venv\Scripts\python.exe
+ [  OK  ] Python audio modules (kokoro-onnx, faster-whisper, numpy, scipy) ΓÇö installed: kokoro_onnx, faster_whisper, numpy, scipy
+Data:
+ [  OK  ] Data directory writable ΓÇö D:\skydive\data (writable)
+ [  OK  ] Landing style previews (data/examples/*.mp4) ΓÇö 6/6 built
+AI:
+ [  OK  ] At least one AI provider configured ΓÇö FreeLLMAPI (local router) (opencode), Ollama (local models) (url-only)
+
+All required items present. 1 optional item(s) unavailable (voice-free renders / local planning still work).
+Next: npm run dev  ΓåÆ  open http://localhost:5173  (or npm run build && npm start ΓåÆ http://127.0.0.1:8787)
+

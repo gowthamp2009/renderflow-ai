@@ -1,0 +1,381 @@
+{
+  "at": "2026-12-24T01:27:38.607Z",
+  "base": "http://127.0.0.1:8787",
+  "results": [
+    {
+      "name": "landing h1 renders",
+      "ok": true,
+      "detail": "Write. Generate. Animate. Render."
+    },
+    {
+      "name": "six style cards",
+      "ok": true,
+      "detail": "6 cards"
+    },
+    {
+      "name": "hero 3D canvas becomes ready",
+      "ok": true,
+      "detail": "hero3d.is-ready + canvas"
+    },
+    {
+      "name": "hero canvas has size + GL context",
+      "ok": true,
+      "detail": "{\"w\":646,\"h\":580,\"webgl\":true}"
+    },
+    {
+      "name": "every style card has a real video preview",
+      "ok": true,
+      "detail": "Deep Dive 3D:deep-dive.mp4:4/540x960 · Night File 3D:night-file.mp4:4/540x960 · Inside Out:inside-out.mp4:4/540x960 · Stick Story:stick-story.mp4:4/540x960 · Paper Atlas:paper-atlas.mp4:4/540x960 · Tall Tale 3D:tall-tale.mp4:4/540x960"
+    },
+    {
+      "name": "all six preview videos loaded metadata (540×960)",
+      "ok": true,
+      "detail": "Deep Dive 3D:540x960:rs4 · Night File 3D:540x960:rs4 · Inside Out:540x960:rs4 · Stick Story:540x960:rs4 · Paper Atlas:540x960:rs4 · Tall Tale 3D:540x960:rs4"
+    },
+    {
+      "name": "hovering a style card plays its preview",
+      "ok": true,
+      "detail": "{\"paused\":false,\"t\":1.1663}"
+    },
+    {
+      "name": "14-step workflow is listed",
+      "ok": true,
+      "detail": "steps=14"
+    },
+    {
+      "name": "performance modes section (3 cards)",
+      "ok": true,
+      "detail": "modes=3"
+    },
+    {
+      "name": "live AI providers + per-task routing rendered",
+      "ok": true,
+      "detail": "on=2 pickRows=4"
+    },
+    {
+      "name": "style cards list recommended use cases",
+      "ok": true,
+      "detail": "24 chips"
+    },
+    {
+      "name": "scroll reveals make all sections visible",
+      "ok": true,
+      "detail": "0 still transparent of 39 reveal elements"
+    },
+    {
+      "name": "fullscreen preview opens with the real style video",
+      "ok": true,
+      "detail": "Inside Out — fullscreen preview · /examples/inside-out.mp4"
+    },
+    {
+      "name": "preview modal shows style DNA details",
+      "ok": true,
+      "detail": "dt=5 · 2D canvas | Uppercase · 1–3 words · white with one yellow word | Inter Black 118px, ink outline"
+    },
+    {
+      "name": "preview video is playing inside the modal",
+      "ok": true,
+      "detail": "t=1.06 ready=4"
+    },
+    {
+      "name": "Escape closes the preview modal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow (desktop)",
+      "ok": true,
+      "detail": "{\"sw\":1440,\"iw\":1440}"
+    },
+    {
+      "name": "landing: no console/page errors or failed requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "“Use style” navigates to /studio?style=<id>",
+      "ok": true,
+      "detail": "http://127.0.0.1:8787/studio?style=deep-dive"
+    },
+    {
+      "name": "lite: six style cards still render",
+      "ok": true,
+      "detail": "{\"cards\":6,\"canvases\":0,\"hero3d\":0,\"staticCollage\":true,\"collageVideos\":0,\"collageImgs\":3,\"revealHidden\":0}"
+    },
+    {
+      "name": "lite: 3D hero is skipped (no canvas, no WebGL request)",
+      "ok": true,
+      "detail": "canvases=0 hero3d=0 static=true"
+    },
+    {
+      "name": "lite: static poster collage is shown instead (3 real posters, no video)",
+      "ok": true,
+      "detail": "imgs=3 videos=0"
+    },
+    {
+      "name": "lite: content visible without scroll animations",
+      "ok": true,
+      "detail": "hidden=0"
+    },
+    {
+      "name": "lite: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow",
+      "ok": true,
+      "detail": "{\"sw\":390,\"iw\":390,\"burger\":true,\"cards\":6}"
+    },
+    {
+      "name": "mobile: burger menu visible, cards render",
+      "ok": true,
+      "detail": "{\"sw\":390,\"iw\":390,\"burger\":true,\"cards\":6}"
+    },
+    {
+      "name": "mobile: burger opens nav menu",
+      "ok": true,
+      "detail": "{\"cls\":\"nav-links is-open\",\"vis\":true,\"sw\":390,\"iw\":390}"
+    },
+    {
+      "name": "mobile: style cards stack in one column",
+      "ok": true,
+      "detail": "[16,16,16]"
+    },
+    {
+      "name": "mobile: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "studio boots with styles/config/providers",
+      "ok": true,
+      "detail": "6 styles"
+    },
+    {
+      "name": "style picker switches style + config summary (9:16 · 1080×1920)",
+      "ok": true,
+      "detail": "9:16 · 1080×1920 · 30 fps · voice on"
+    },
+    {
+      "name": "voice select lists only options matching server schema",
+      "ok": true,
+      "detail": "am_michael,am_puck,af_heart,af_bella"
+    },
+    {
+      "name": "sample script fills the editor",
+      "ok": true,
+      "detail": "388 chars"
+    },
+    {
+      "name": "new draft stays local until a server action (no junk projects)",
+      "ok": true,
+      "detail": "{\"url\":\"/studio\",\"crumb\":\"new draft · not saved yet\",\"save\":\" Draft · local\"}"
+    },
+    {
+      "name": "first server action creates a real project (URL /studio/<id>)",
+      "ok": true,
+      "detail": "prj_c0548f8499"
+    },
+    {
+      "name": "project saved with script + style inside-out + local plan",
+      "ok": true,
+      "detail": "inside-out · 388 chars · 5 scenes · save=All changes saved"
+    },
+    {
+      "name": "local plan builds storyboard scenes",
+      "ok": true,
+      "detail": "5 scenes"
+    },
+    {
+      "name": "timeline is honest before a render (planned shots listed, no fake thumbnails/timings)",
+      "ok": true,
+      "detail": "Scene timeline Timings appear here after the first validated build. Style-native cuts 5 planned shots · open the Studio’s Generate to validate the scene code and record real durations."
+    },
+    {
+      "name": "storyboard edit is persisted (PUT /api/storyboard)",
+      "ok": true,
+      "detail": "source=manual prev=\"WHAT HAPPENS\""
+    },
+    {
+      "name": "keyword-not-in-line explains it will be ignored",
+      "ok": true,
+      "detail": "BEAT KEYWORD · not in line → ignored"
+    },
+    {
+      "name": "aspect change (16:9) persists + reveals background option",
+      "ok": true,
+      "detail": "api aspect=16:9 · 16:9 · 1920×1080 · 30 fps · voice on"
+    },
+    {
+      "name": "reset restores style defaults (9:16 · balanced · 30 fps)",
+      "ok": true,
+      "detail": "aspect=9:16 quality=balanced fps=30 interface=n/a"
+    },
+    {
+      "name": "providers modal lists all 7 providers with live status",
+      "ok": true,
+      "detail": "7 cards, 2 connected, title=\"AI providers · 2 connected\""
+    },
+    {
+      "name": "provider modal never reveals raw keys",
+      "ok": true,
+      "detail": "leaks=false masked=true"
+    },
+    {
+      "name": "AI engine selector switches to deterministic local planner",
+      "ok": true,
+      "detail": "Local planner selected: analysis, storyboard and code generation are deterministic — no network, no AI calls."
+    },
+    {
+      "name": "editing is locked while a job is running",
+      "ok": true,
+      "detail": "textarea disabled=true"
+    },
+    {
+      "name": "SSE job stream drives live logs + stage panel",
+      "ok": true,
+      "detail": "log lines=71 grew=true last=\"Stage 10/10 · Quality verification · 92%\""
+    },
+    {
+      "name": "progress bar advances from real stage progress",
+      "ok": true,
+      "detail": "observed progress values: 18% → 38% → 45% → 53% → 60% → 67% → 73% → 80% → 87% → 88% → 92% → 100%"
+    },
+    {
+      "name": "ETA is shown while rendering",
+      "ok": true,
+      "detail": "eta=true"
+    },
+    {
+      "name": "render job completes",
+      "ok": true,
+      "detail": "job_72deec76c4c5 done in 104s"
+    },
+    {
+      "name": "UI shows Done + editor unlocked",
+      "ok": true,
+      "detail": "Done"
+    },
+    {
+      "name": "result panel renders the real exported MP4",
+      "ok": true,
+      "detail": "/media/exports/rnd_91289a1f90.mp4 · /media/exports/rnd_91289a1f90.jpg"
+    },
+    {
+      "name": "exported video decodes in the browser (1080×1920, has duration)",
+      "ok": true,
+      "detail": "{\"w\":1080,\"h\":1920,\"rs\":4,\"dur\":26}"
+    },
+    {
+      "name": "quality verification rendered (9/9 passed)",
+      "ok": true,
+      "detail": "Quality verification · 9/9 checks passed · Verified · 1080×192030 fps26.00 s5.57 MB"
+    },
+    {
+      "name": "download + source ZIP links present",
+      "ok": true,
+      "detail": "/media/exports/rnd_91289a1f90.mp4 · /api/projects/prj_c0548f8499/export.zip"
+    },
+    {
+      "name": "server: render verified with 9 stored checks",
+      "ok": true,
+      "detail": "rnd_91289a1f90 1080x1920 26.00s 5.57MB"
+    },
+    {
+      "name": "server: storyboard carries engine shot timings",
+      "ok": true,
+      "detail": "[[0,3.46],[3.46,9.1],[9.1,13.22],[13.22,17.72],[17.72,26]]"
+    },
+    {
+      "name": "server: scene thumbnail extracted from exported MP4",
+      "ok": true,
+      "detail": "200 image/jpeg 11142 bytes"
+    },
+    {
+      "name": "timeline rebuilt with real per-shot durations",
+      "ok": true,
+      "detail": "5 segs · 3.46 s, 5.64 s, 4.12 s, 4.50 s, 8.28 s"
+    },
+    {
+      "name": "timeline segments show real scene thumbnails",
+      "ok": true,
+      "detail": "/media/exports/thumbs/rnd_91289a1f90/0.jpg · /media/exports/thumbs/rnd_91289a1f90/1.jpg"
+    },
+    {
+      "name": "clicking a timeline shot opens the exported film at that shot’s start time",
+      "ok": true,
+      "detail": "t=0.82 shot=[0.00, 3.46] · Shot 1/5hookcut in · 0.00 scut out · 3.46 sWhat happens if your stomach growls in a quiet room?Top labelUI CHECK 01LabelWHAT HAPPENSBeat keywordhappensDirectionHero in the flat roo"
+    },
+    {
+      "name": "re-render resumes from checkpoints and produces a 2nd verified render",
+      "ok": true,
+      "detail": "rnd_d3d5c3e2cf, rnd_91289a1f90 · rerender 59s · stages: prepare=done analyze=skipped storyboard=skipped voice=skipped codegen=skipped validate=skipped audio=skipped render=done post=done verify=done"
+    },
+    {
+      "name": "export panel lists both render versions",
+      "ok": true,
+      "detail": "2 versions"
+    },
+    {
+      "name": "reloading /studio/<id> restores project, storyboard, renders, job log",
+      "ok": true,
+      "detail": "{\"url\":\"/studio/prj_c0548f8499\",\"scenes\":5,\"verify\":\"Quality verification · 9/9 checks passed\",\"job\":\"job_775dc93c0515Re-render · resumefinished just now\",\"editor\":388}"
+    },
+    {
+      "name": "duplicate creates + opens a copy project",
+      "ok": true,
+      "detail": "prj_aea65080ff"
+    },
+    {
+      "name": "duplicate keeps script/style/config but starts with no renders",
+      "ok": true,
+      "detail": "Why Does Your Stomach Growl? (copy) · 388 chars · renders=0"
+    },
+    {
+      "name": "delete confirm removes the project and resets to a new draft",
+      "ok": true,
+      "detail": "confirm=\"This permanently removes the project, its saved storyboard, 0 renders (MP4, post…\" · url=/studio"
+    },
+    {
+      "name": "reopening a project from history restores its render",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:8787/studio/prj_c0548f8499\",\"hasResult\":true}"
+    },
+    {
+      "name": "studio: no horizontal overflow at 1440",
+      "ok": true,
+      "detail": "{\"sw\":1440,\"iw\":1440}"
+    },
+    {
+      "name": "studio: no console/page errors or failed requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "studio mobile: no horizontal overflow",
+      "ok": true,
+      "detail": "{\"sw\":390,\"iw\":390,\"style\":\"Stick Story\",\"cols\":[14,14,14],\"cards\":6}"
+    },
+    {
+      "name": "studio mobile: ?style= deep link preselects the style",
+      "ok": true,
+      "detail": "Stick Story"
+    },
+    {
+      "name": "studio mobile: columns stack vertically",
+      "ok": true,
+      "detail": "[14,14,14]"
+    },
+    {
+      "name": "studio mobile: creating a project + local plan works",
+      "ok": true,
+      "detail": "6 scenes · prj_c34afed075"
+    },
+    {
+      "name": "studio mobile: no console/page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

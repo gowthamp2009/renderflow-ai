@@ -255,6 +255,16 @@ Full matrix — including what was **not** verified — is in [docs/TESTING.md](
 
 ---
 
+## Windows Desktop App
+
+RenderFlow AI also ships as a native Windows application (Electron shell around the same local server — no browser needed):
+
+- **Run in dev:** `npm run desktop` (launches the Electron window against the repo server/UI).
+- **Build the installer:** `npm run desktop:dist` — produces `release/RenderFlow AI Setup 1.0.0.exe` (NSIS installer, x64; also leaves a portable `release/win-unpacked/RenderFlow AI.exe`).
+- The app starts `server/src/index.js` as a child process on a free localhost port and shows the Studio in its own window. Installed-app data (projects, exports, DB) lives under `%APPDATA%\RenderFlow AI\data`; the bundled example clips are seeded there on first launch.
+- Rendering still uses the machine-local tools from setup (Python venv with Kokoro/Whisper, Chrome/Edge, ffmpeg) — run `npm run setup` once on a new machine, as with the web version. See `docs/SETUP.md`.
+- Note: `signAndEditExecutable` is disabled in the build config because some Windows setups cannot create the symlinks electron-builder's code-signing tools need; the app/setup icons are applied with `rcedit` after packaging.
+
 ## Documentation
 
 - [docs/SETUP.md](docs/SETUP.md) — prerequisites, environment variables, running in dev/prod, AI provider setup, rebuilding previews, troubleshooting.

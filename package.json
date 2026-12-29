@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "RenderFlow AI — Write. Generate. Animate. Render. AI-powered video generation built on the faceless-shorts rendering engine.",
+  "main": "desktop/main.cjs",
   "scripts": {
     "dev": "node tools/dev.mjs",
     "dev:server": "node server/src/index.js",
@@ -13,9 +14,51 @@
     "test": "node tools/test-api.mjs",
     "test:ui": "node tools/ui-test.mjs",
     "setup": "node tools/setup.mjs",
-    "assets": "node tools/build-media-assets.mjs"
+    "assets": "node tools/build-media-assets.mjs",
+    "desktop": "electron .",
+    "desktop:dist": "npm run build && electron-builder --win nsis"
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.renderflow.app",
+    "productName": "RenderFlow AI",
+    "copyright": "Copyright © 2026 Team Titans, SNS College of Technology",
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop/build"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/build/icon.ico",
+      "server/**/*",
+      "web/dist/**/*",
+      "engine/**/*",
+      "data/examples/**/*",
+      "package.json"
+    ],
+    "asar": false,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "desktop/build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RenderFlow AI"
+    }
   }
 }

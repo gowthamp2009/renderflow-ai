@@ -1,8 +1,10 @@
 {
   "name": "renderflow-ai",
-  "version": "1.0.0",
+  "productName": "RenderFlow AI",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
+  "author": "Team Titans, SNS College of Technology",
   "description": "RenderFlow AI — Write. Generate. Animate. Render. AI-powered video generation built on the faceless-shorts rendering engine.",
   "main": "desktop/main.cjs",
   "scripts": {
@@ -16,13 +18,13 @@
     "setup": "node tools/setup.mjs",
     "assets": "node tools/build-media-assets.mjs",
     "desktop": "electron .",
-    "desktop:dist": "npm run build && electron-builder --win nsis"
+    "desktop:dist": "node tools/build-desktop.mjs"
   },
   "engines": {
     "node": ">=22.12"
   },
   "devDependencies": {
-    "electron": "^33.4.11",
+    "electron": "^45.8.2",
     "electron-builder": "^25.1.8"
   },
   "build": {
@@ -48,7 +50,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "desktop/build/icon.ico"

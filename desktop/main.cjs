@@ -12,6 +12,12 @@ let serverProcess = null;
 let mainWindow = null;
 let serverPort = null;
 let reusedServer = false;
+let serverReady = false;
+
+// Keep the user data folder stable and matching the product name (README/docs).
+app.setName(APP_NAME);
+const USER_DATA_DIR = path.join(app.getPath('appData'), APP_NAME);
+app.setPath('userData', USER_DATA_DIR);
 
 function resolveAppRoot() {
   const fromAppPath = app.getAppPath();
@@ -21,7 +27,7 @@ function resolveAppRoot() {
 
 const APP_ROOT = resolveAppRoot();
 const DATA_DIR = process.env.RENDERFLOW_DATA
-  || (app.isPackaged ? path.join(app.getPath('userData'), 'data') : path.join(APP_ROOT, 'data'));
+  || (app.isPackaged ? path.join(USER_DATA_DIR, 'data') : path.join(APP_ROOT, 'data'));
 const SERVER_ENTRY = path.join(APP_ROOT, 'server', 'src', 'index.js');
 const ICON_PATH = path.join(APP_ROOT, 'desktop', 'build', 'icon.ico');
 
@@ -57,9 +63,10 @@ function freePort() {
   });
 }
 
-async function waitForHealth(port, timeoutMs = 30000) {
+async function waitForHealth(port, timeoutMs = 30000, proc = null) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
+    if (proc && proc.exitCode !== null) return false;
     if (await healthOk(port)) return true;
     await new Promise((r) => setTimeout(r, 400));
   }
@@ -86,6 +93,7 @@ function startServer(port) {
   serverProcess.stdout.pipe(logStream);
   serverProcess.stderr.pipe(logStream);
   serverProcess.on('exit', (code) => {
+    if (!serverReady) return; // startup failure is reported by bootstrap()
     if (mainWindow && !mainWindow.isDestroyed()) {
       dialog.showErrorBox(`${APP_NAME} server stopped`, `The local RenderFlow server exited (code ${code}).\nLog: ${logPath}`);
     }
@@ -116,16 +124,18 @@ async function bootstrap() {
   if (await healthOk(8787)) {
     serverPort = 8787;
     reusedServer = true;
+    serverReady = true;
   } else {
     serverPort = await freePort();
-    startServer(serverPort);
-    const ok = await waitForHealth(serverPort);
+    const proc = startServer(serverPort);
+    const ok = await waitForHealth(serverPort, 30000, proc);
     if (!ok) {
       const logPath = path.join(DATA_DIR, 'server-electron.log');
       dialog.showErrorBox(`${APP_NAME} failed to start`, `The local server did not respond in time.\nLog: ${logPath}`);
       app.quit();
       return;
     }
+    serverReady = true;
   }
   const url = `http://127.0.0.1:${serverPort}/`;
   if (mainWindow && !mainWindow.isDestroyed()) {

@@ -54,6 +54,8 @@
       "icon": "desktop/build/icon.ico"
     },
     "nsis": {
+      "installerIcon": "desktop/build/icon.ico",
+      "uninstallerIcon": "desktop/build/icon.ico",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,

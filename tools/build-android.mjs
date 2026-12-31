@@ -160,9 +160,21 @@ async function bootstrapToolchain() {
     }
     const env = toolEnv(toolchainDir, sdk);
     const sdkmanager = path.join(cmdlineRoot, 'bin', 'sdkmanager.bat');
-    run(sdkmanager, ['--sdk_root=' + sdk, '--licenses'], { input: 'y\n'.repeat(40), env, shell: isWin });
-    run(sdkmanager, ['--sdk_root=' + sdk, 'platforms;android-35', 'build-tools;35.0.0'], { input: 'y\n'.repeat(40), env, shell: isWin });
+    const qq = (s) => `"${String(s)}"`;
+    const sdkLine = (a) => '"' + qq(sdkmanager) + ' ' + a.map(qq).join(' ') + '"';
+    runCmdLine(sdkLine(['--sdk_root=' + sdk, '--licenses']), { input: 'y\n'.repeat(40), env });
+    runCmdLine(sdkLine(['--sdk_root=' + sdk, 'platforms;android-35', 'build-tools;35.0.0']), { input: 'y\n'.repeat(40), env });
   }
+}
+
+function runCmdLine(cmdLine, opts = {}) {
+  console.log(`> ${cmdLine}`);
+  const r = spawnSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', cmdLine], {
+    cwd: ROOT, stdio: ['pipe', 'inherit', 'inherit'], windowsVerbatimArguments: true, ...opts,
+  });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(`Command exited with code ${r.status}: ${cmdLine.slice(0, 120)}`);
+  return r;
 }
 
 function findJdk() {
@@ -272,7 +284,8 @@ async function main() {
   run(exe(buildTools, 'zipalign'), ['-f', '4', baseApk, alignedApk], { env });
 
   // 7. Sign (debug keystore by default; override with RENDERFLOW_KEYSTORE / _KEY_ALIAS / _STORE_PASS / _KEY_PASS).
-  const keystore = process.env.RENDERFLOW_KEYSTORE || path.join(BUILD, 'renderflow-debug.keystore');
+  //    The default keystore lives outside android/build so rebuilds keep the same signature (in-place app updates).
+  const keystore = process.env.RENDERFLOW_KEYSTORE || path.join(toolchainDir, 'renderflow-debug.keystore');
   const ksPass = process.env.RENDERFLOW_STORE_PASS || 'android';
   const keyAlias = process.env.RENDERFLOW_KEY_ALIAS || 'renderflow';
   const keyPass = process.env.RENDERFLOW_KEY_PASS || ksPass;

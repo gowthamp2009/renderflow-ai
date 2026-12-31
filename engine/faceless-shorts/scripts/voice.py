@@ -77,7 +77,12 @@ def main():
     voice = a.voice or S.get('voice', 'am_michael'); speed = a.speed or S.get('speed', 1.0)
     k = Kokoro(str(KDIR / 'kokoro-v1.0.onnx'), str(KDIR / 'voices-v1.0.bin'))
     lang = 'en-gb' if voice.startswith('b') else 'en-us'
-    say = lambda text: trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
+    def say(text):
+        try:
+            return trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
+        except ValueError:
+            # Lines like "---", "###" or emoji-only rows have no phonemes; treat them as silence instead of failing the whole voice-over.
+            return np.zeros(0)
     # group the lines into whole sentences (a line ending in . ? ! closes one; "break": true forces a close)
     groups, cur = [], []
     for i, ln in enumerate(S['lines']):
@@ -89,11 +94,14 @@ def main():
         cuts = [0.0]
         if len(g) > 1:                                    # find each cut inside the sentence
             lens = np.array([len(say(S['lines'][i]['text'])) for i in g], dtype=float)
-            pauses = silences(x)
-            for c in np.cumsum(lens)[:-1] / lens.sum() * len(x) / SR:
-                near = [p for p in pauses if abs((p[0] + p[1]) / 2 - c) < 0.4]
-                if near: p = min(near, key=lambda p: abs((p[0] + p[1]) / 2 - c)); cuts.append((p[0], p[1]))
-                else: cuts.append((c, c))
+            if len(x) and lens.sum() > 0:
+                pauses = silences(x)
+                for c in np.cumsum(lens)[:-1] / lens.sum() * len(x) / SR:
+                    near = [p for p in pauses if abs((p[0] + p[1]) / 2 - c) < 0.4]
+                    if near: p = min(near, key=lambda p: abs((p[0] + p[1]) / 2 - c)); cuts.append((p[0], p[1]))
+                    else: cuts.append((c, c))
+            else:
+                cuts += [(0.0, 0.0)] * (len(g) - 1)
         n = len(x) / SR
         for j, i in enumerate(g):
             a = 0.0 if j == 0 else cuts[j][1]; b = n if j == len(g) - 1 else cuts[j + 1][0]

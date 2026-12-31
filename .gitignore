@@ -11,4 +11,7 @@ data/
 web/.vite/
 skill-src/
 release/
+android/build/
+android/local.properties
+android/.gradle/
 *.part

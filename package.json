@@ -18,7 +18,8 @@
     "setup": "node tools/setup.mjs",
     "assets": "node tools/build-media-assets.mjs",
     "desktop": "electron .",
-    "desktop:dist": "node tools/build-desktop.mjs"
+    "desktop:dist": "node tools/build-desktop.mjs",
+    "android:dist": "node tools/build-android.mjs --bootstrap"
   },
   "engines": {
     "node": ">=22.12"

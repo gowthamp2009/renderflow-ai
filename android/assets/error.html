@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenderFlow AI — Not reachable</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #06070a; color: #e8ecf3; font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; }
+  body { min-height: 100vh; padding: 34px 18px 40px; background:
+      radial-gradient(800px 380px at 50% -140px, rgba(255,138,61,.15), transparent 70%), #06070a; }
+  .wrap { max-width: 540px; margin: 0 auto; }
+  .badge { width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      background: rgba(255,90,90,.12); border: 1px solid rgba(255,90,90,.3); color: #ff7b7b; font-size: 28px; font-weight: 800; margin-bottom: 18px; }
+  h1 { font-size: 22px; margin: 0 0 8px; letter-spacing: -.01em; }
+  p { color: #a9b3c4; font-size: 14.5px; line-height: 1.55; margin: 0 0 14px; }
+  .url { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #ffd9b5; background: #0b0f16; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 11px 12px; word-break: break-all; margin-bottom: 16px; }
+  .card { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 18px; margin-top: 16px; }
+  .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  button { flex: 1 1 140px; border-radius: 12px; padding: 14px 16px; font-size: 15.5px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #e8ecf3; }
+  button.primary { border: 0; color: #170d04; background: linear-gradient(135deg,#ff8a3d,#ffd166); }
+  ul { margin: 8px 0 0; padding-left: 20px; color: #b7c0cf; font-size: 14px; line-height: 1.7; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: rgba(255,255,255,.07); border-radius: 6px; padding: 2px 6px; color: #ffd9b5; }
+  pre { margin: 8px 0 0; padding: 11px 12px; background: #0b0f16; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; overflow-x: auto; font-size: 12.5px; color: #ffd9b5; }
+  .detail { color: #6f7a8c; font-size: 12px; margin-top: 14px; word-break: break-word; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">!</div>
+  <h1>Can't reach your RenderFlow server</h1>
+  <p>The address below didn't respond. Make sure RenderFlow is running on your PC and both devices are on the same Wi-Fi.</p>
+  <div class="url" id="url">—</div>
+  <div class="row">
+    <button class="primary" onclick="retry()">Try again</button>
+    <button onclick="change()">Change server</button>
+  </div>
+
+  <div class="card">
+    <b style="font-size:14.5px">Quick checks</b>
+    <ul>
+      <li>Start the server for your network on the PC:
+        <pre>$env:HOST='0.0.0.0'; npm start</pre>
+      </li>
+      <li>Use the PC's Wi-Fi IPv4 address from <code>ipconfig</code>, with port <code>8787</code>.</li>
+      <li>Allow Node.js through Windows Firewall on <b>Private networks</b>.</li>
+      <li>Phone/tablet and PC must be on the same Wi-Fi (guest Wi-Fi networks often block device-to-device traffic).</li>
+    </ul>
+  </div>
+  <div class="detail" id="detail"></div>
+</div>
+<script>
+  function qs(name) {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  var url = qs('url');
+  if (url) document.getElementById('url').textContent = url;
+  var detail = qs('detail');
+  if (detail) document.getElementById('detail').textContent = 'Details: ' + detail;
+  function retry() { try { window.RenderFlowNative.reload(); } catch (e) {} }
+  function change() { try { window.RenderFlowNative.openSetup(); } catch (e) {} }
+</script>
+</body>
+</html>

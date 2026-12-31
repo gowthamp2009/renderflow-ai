@@ -11,7 +11,6 @@ const APP_NAME = 'RenderFlow AI';
 let serverProcess = null;
 let mainWindow = null;
 let serverPort = null;
-let reusedServer = false;
 let serverReady = false;
 
 // Keep the user data folder stable and matching the product name (README/docs).
@@ -121,22 +120,19 @@ function createSplash(win) {
 
 async function bootstrap() {
   seedExamples();
-  if (await healthOk(8787)) {
-    serverPort = 8787;
-    reusedServer = true;
-    serverReady = true;
-  } else {
-    serverPort = await freePort();
-    const proc = startServer(serverPort);
-    const ok = await waitForHealth(serverPort, 30000, proc);
-    if (!ok) {
-      const logPath = path.join(DATA_DIR, 'server-electron.log');
-      dialog.showErrorBox(`${APP_NAME} failed to start`, `The local server did not respond in time.\nLog: ${logPath}`);
-      app.quit();
-      return;
-    }
-    serverReady = true;
+  // Always run our own server on a free localhost port, even if another RenderFlow server (e.g. the LAN server
+  // started by start-lan.cmd for the Android app) is already listening on 8787. That keeps this app's own
+  // server and data (%APPDATA%\RenderFlow AI\data) separate from the repo's data folder.
+  serverPort = await freePort();
+  const proc = startServer(serverPort);
+  const ok = await waitForHealth(serverPort, 30000, proc);
+  if (!ok) {
+    const logPath = path.join(DATA_DIR, 'server-electron.log');
+    dialog.showErrorBox(`${APP_NAME} failed to start`, `The local server did not respond in time.\nLog: ${logPath}`);
+    app.quit();
+    return;
   }
+  serverReady = true;
   const url = `http://127.0.0.1:${serverPort}/`;
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.loadURL(url);
@@ -196,7 +192,7 @@ if (!gotLock) {
     });
   });
 
-  app.on('before-quit', () => { if (!reusedServer) stopServer(); });
+  app.on('before-quit', () => { stopServer(); });
   app.on('window-all-closed', () => {
     app.quit();
   });

@@ -7,7 +7,9 @@ import { runProcess, CancelledError } from './proc.js';
 
 const CAPTURE_TIMEOUT = 15 * 60 * 1000;
 
-function childEnv(extra = {}) { return { PYTHONIOENCODING: 'utf-8', PYTHONUNBUFFERED: '1', ...extra }; }
+// UTF-8 mode for every Python child: script/project text may contain emoji or non-ASCII, and Windows Python would
+// otherwise open files as cp1252 (e.g. voice.py/estimate.py/mix.py reading script.json) and crash with UnicodeDecodeError.
+function childEnv(extra = {}) { return { PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', ...extra }; }
 
 /**
  * Narration + word timings inside a scaffolded project.

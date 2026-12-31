@@ -269,7 +269,7 @@ RenderFlow AI also ships as a native Windows application (Electron shell around 
 
 RenderFlow AI also has an Android app (`android/`, package `ai.renderflow.app`) — a native WebView client for the Studio. The rendering engine itself (Python/Kokoro/Whisper, Chrome/Edge, ffmpeg) stays on your PC, so the Android app connects to a RenderFlow server running on the same Wi-Fi:
 
-1. On the PC, in the repo, start the server reachable on your local network: `$env:HOST='0.0.0.0'; npm start` (or `HOST=0.0.0.0 npm start`). Allow Node.js through Windows Firewall on private networks if prompted.
+1. On the PC, in the repo, start the server reachable on your local network: double-click `start-lan.cmd` (or run `$env:HOST='0.0.0.0'; npm start`). It prints your PC's Wi-Fi address and keeps running while you use the phone app. Allow Node.js through Windows Firewall if prompted. The desktop app is a single-PC shell and does not open LAN access by itself.
 2. Build or download the APK: `npm run android:dist` produces `release/RenderFlow-AI-<version>.apk` (requires a JDK 17+ and Android SDK build-tools/platform, or let the script bootstrap a portable toolchain with `--bootstrap`). Prebuilt APKs are attached to the GitHub Releases.
 3. Install the APK on the phone/tablet, enter your PC's Wi-Fi address (`http://<PC-IP>:8787`) on the setup screen, and the Studio opens in the app. The address is remembered; change it any time from the overflow menu → **Server settings**.
 

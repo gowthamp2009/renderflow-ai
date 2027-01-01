@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RenderFlow AI — Offline</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; background: #06070a; color: #e8ecf3; font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; }
+  body { padding: 24px 16px 44px; background:
+      radial-gradient(900px 420px at 50% -140px, rgba(255,138,61,.16), transparent 70%),
+      radial-gradient(600px 320px at 90% 10%, rgba(255,209,102,.07), transparent 70%), #06070a;
+      min-height: 100vh; }
+  .wrap { max-width: 580px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .logo { width: 50px; height: 50px; flex: 0 0 auto; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.02em; }
+  .tag { color: #8b96a8; font-size: 13px; margin-top: 3px; }
+  .card { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 18px 16px; margin-top: 14px; }
+  h2 { font-size: 16.5px; margin: 0 0 6px; }
+  p { color: #a9b3c4; font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #ffb26b; background: rgba(255,138,61,.12); border: 1px solid rgba(255,138,61,.25); padding: 4px 9px; border-radius: 999px; margin-bottom: 10px; }
+  .pill.green { color: #86efac; background: rgba(74,222,128,.1); border-color: rgba(74,222,128,.25); }
+  .pill.blue { color: #93c5fd; background: rgba(96,165,250,.1); border-color: rgba(96,165,250,.25); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #a9b3c4; line-height: 1.2; }
+  .chip.ok { color: #86efac; border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.08); }
+  .chip.pending { color: #fcd34d; border-color: rgba(252,211,77,.3); background: rgba(252,211,77,.08); }
+  .chip.bad { color: #fca5a5; border-color: rgba(248,113,113,.35); background: rgba(248,113,113,.09); }
+  label.lbl { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: #8b96a8; margin: 0 0 6px; font-weight: 700; }
+  textarea { width: 100%; min-height: 160px; resize: vertical; font: 15px/1.55 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; padding: 13px 13px; border-radius: 13px; border: 1px solid rgba(255,255,255,.15); background: #0c1017; color: #fff; outline: none; }
+  textarea:focus { border-color: #ff8a3d; box-shadow: 0 0 0 3px rgba(255,138,61,.18); }
+  textarea::placeholder { color: #5c6676; }
+  select { width: 100%; font-size: 15px; padding: 12px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background: #0c1017; color: #fff; outline: none; }
+  select:focus { border-color: #ff8a3d; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .hint { font-size: 12.5px; color: #8b96a8; margin-top: 9px; line-height: 1.5; }
+  .rangeRow { display: flex; align-items: center; gap: 12px; }
+  input[type=range] { flex: 1; accent-color: #ff8a3d; height: 28px; }
+  .rateVal { font-size: 14px; font-weight: 800; color: #ffd166; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: #0c1017; }
+  .switch span { font-size: 14px; color: #dbe2ec; }
+  .switch small { display: block; color: #7d8798; font-size: 12px; margin-top: 2px; }
+  input[type=checkbox] { width: 22px; height: 22px; accent-color: #ff8a3d; flex: 0 0 auto; }
+  button.render { width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 16px 16px; font-size: 16.5px; font-weight: 800; color: #170d04; background: linear-gradient(135deg,#ff8a3d,#ffd166); cursor: pointer; }
+  button.render:active { transform: translateY(1px); }
+  button.render:disabled { opacity: .38; background: #3a4250; color: #aab3c2; cursor: not-allowed; }
+  button.ghost { width: 100%; margin-top: 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 13px 16px; font-size: 15px; font-weight: 700; color: #e8ecf3; background: rgba(255,255,255,.05); cursor: pointer; }
+  .msg { margin-top: 12px; padding: 11px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; border: 1px solid rgba(248,113,113,.35); background: rgba(248,113,113,.09); color: #fecaca; }
+  .notice { margin-top: 12px; padding: 11px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; border: 1px solid rgba(96,165,250,.3); background: rgba(96,165,250,.08); color: #bfdbfe; }
+  .progressWrap { margin-top: 14px; }
+  .barTrack { height: 10px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+  .barFill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg,#ff8a3d,#ffd166); box-shadow: 0 0 14px rgba(255,138,61,.5); transition: width .15s linear; }
+  .stageRow { display: flex; justify-content: space-between; gap: 10px; margin-top: 9px; font-size: 13px; color: #c7d0dd; }
+  .stageRow .pct { color: #ffd166; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .log { margin-top: 8px; font-size: 12px; color: #7d8798; line-height: 1.5; max-height: 88px; overflow: hidden; }
+  .result video { width: 100%; max-height: 440px; border-radius: 14px; background: #000; display: block; }
+  .savedPath { margin-top: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #ffd9b5; background: #0b0f16; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 10px 11px; word-break: break-all; }
+  .meta { margin-top: 7px; font-size: 12.5px; color: #8b96a8; }
+  .btnRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .btnRow button { margin-top: 0; }
+  .foot { margin-top: 18px; font-size: 12px; color: #6f7a8c; line-height: 1.6; text-align: center; }
+  .foot a { color: #ffb26b; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: rgba(255,255,255,.07); border-radius: 6px; padding: 2px 6px; color: #ffd9b5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd166"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="17" fill="url(#g)"/>
+      <path d="M26 21l18 11-18 11z" fill="#06070a"/>
+    </svg>
+    <div>
+      <h1>RenderFlow AI <span style="color:#8b96a8;font-weight:500">— Offline</span></h1>
+      <div class="tag">Make a narrated, captioned 9:16 video right on this phone.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="pill green">No PC needed</span>
+    <h2>Render on this phone</h2>
+    <p>Write your script, and the phone does the rest: <b>your phone's own text-to-speech</b> reads each line, an animated captioned video is drawn and encoded on-device, and the MP4 is saved to <code>Downloads/RenderFlow/</code>. No PC, no server, no internet.</p>
+    <div class="chips">
+      <div class="chip" id="chipTts">Narration: checking…</div>
+      <div class="chip" id="chipVideo">Video encoder: checking…</div>
+      <div class="chip" id="chipOffline">✓ Works without a PC or internet</div>
+    </div>
+    <div class="notice" id="mockNote" hidden><b>Browser preview:</b> you opened this page outside the Android app, so there is no phone text-to-speech here — test tones are used instead of speech and the MP4 is downloaded by the browser. Inside the app your phone's voice narrates.</div>
+    <div class="msg" id="featureMsg" hidden></div>
+    <button class="ghost" id="recheckBtn" hidden>Re-check device support</button>
+  </div>
+
+  <div class="card">
+    <label class="lbl" for="script">Script — one line = one caption + one spoken sentence</label>
+    <textarea id="script" spellcheck="false" placeholder="Start these anime episodes tonight to enter 2027 the right way.
+First, Solo Leveling, Episode 12.
+Start it at this exact second, and Sung Jin-Woo drops the coldest Arise right as the clock hits twelve.
+Next, Demon Slayer, Episode 19.
+Comment your favorite anime and I'll reply with your exact timestamp."></textarea>
+    <div class="hint">Plain narration works best. Markdown bullets, headings, emphasis marks and <code>---</code> lines are stripped automatically. Max 60 lines / 4000 characters. The video's captions are timed by each line's spoken length — for perfect word sync on the full 3D engine use the PC.</div>
+  </div>
+
+  <div class="card">
+    <h2>Look &amp; sound</h2>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="theme">Theme</label>
+        <select id="theme">
+          <option value="sunset">Sunset</option>
+          <option value="midnight">Midnight</option>
+          <option value="forest">Forest</option>
+          <option value="crimson">Crimson</option>
+          <option value="mono">Mono</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="size">Format</label>
+        <select id="size">
+          <option value="720">9:16 · 720p (faster)</option>
+          <option value="1080">9:16 · 1080p (slower)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl" for="rate">Narration speed</label>
+      <div class="rangeRow">
+        <input id="rate" type="range" min="0.7" max="1.4" step="0.05" value="1">
+        <div class="rateVal" id="rateVal">1.00×</div>
+      </div>
+    </div>
+    <div class="field">
+      <div class="switch">
+        <span>Background music bed<small>Soft synthesized chord pad + arpeggio generated on the phone</small></span>
+        <input id="music" type="checkbox" checked>
+      </div>
+    </div>
+
+    <button class="render" id="renderBtn" disabled>▶ Render video on this phone</button>
+    <button class="ghost" id="cancelBtn" hidden>Cancel render</button>
+
+    <div class="progressWrap" id="progress" hidden>
+      <div class="barTrack"><div class="barFill" id="bar"></div></div>
+      <div class="stageRow"><span id="stage">Preparing…</span><span class="pct" id="pct">0%</span></div>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="msg" id="errBox" hidden></div>
+  </div>
+
+  <div class="card" id="result" hidden>
+    <span class="pill green">Saved</span>
+    <h2>Your video is ready</h2>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <div class="savedPath" id="savedPath"></div>
+    <div class="meta" id="meta"></div>
+    <div class="btnRow">
+      <button class="render" id="shareBtn" hidden>Share video</button>
+      <button class="ghost" id="againBtn">Render another</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b style="color:#8b96a8">Honest scope:</b> Offline mode makes a real captioned talking-card video on your phone (phone TTS narration, animated 9:16 captions, synthesized music bed, H.264/AAC MP4). The full RenderFlow 3D scene engine (Kokoro voices, Whisper word sync, AI storyboards, Chrome 3D scenes, ffmpeg) runs on your PC.<br>
+    <a href="#" id="serverLink">Use the RenderFlow server on your PC instead →</a>
+    <div style="margin-top:8px">MP4 muxing uses <code>mp4-muxer</code> by Vanilagy (MIT license).</div>
+  </div>
+</div>
+<script src="vendor/mp4-muxer.js"></script>
+<script src="offline.js"></script>
+</body>
+</html>

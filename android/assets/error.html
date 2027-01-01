@@ -36,6 +36,10 @@
     <button class="primary" onclick="retry()">Try again</button>
     <button onclick="change()">Change server</button>
   </div>
+  <div class="row">
+    <button onclick="offlineMode()">Use Offline mode on this phone (no PC)</button>
+  </div>
+  <div class="hint" style="color:#7d8798;font-size:12.5px;margin-top:10px;line-height:1.5">No PC handy? Offline mode renders a captioned 9:16 video with your phone's own text-to-speech and saves it to <code>Downloads/RenderFlow/</code> — no server or internet needed.</div>
 
   <div class="card">
     <b style="font-size:14.5px">Quick checks</b>
@@ -61,6 +65,7 @@
   if (detail) document.getElementById('detail').textContent = 'Details: ' + detail;
   function retry() { try { window.RenderFlowNative.reload(); } catch (e) {} }
   function change() { try { window.RenderFlowNative.openSetup(); } catch (e) {} }
+  function offlineMode() { try { window.RenderFlowNative.openOffline(); } catch (e) {} }
 </script>
 </body>
 </html>

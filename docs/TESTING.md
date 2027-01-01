@@ -167,7 +167,23 @@ Read this before relying on a feature in production.
 | Long scripts (> ~10 lines / > 60 s) and engine limits | **Not tested** | API tests use 3 lines, the UI test 5 lines. Very long inputs may hit engine timing/performance limits that are not validated. |
 | Non-English scripts / voices other than the listed Kokoro English voices | **Not tested** | The voice list is style-specific and English-oriented. |
 | Subjective video/audio quality, factual accuracy of AI analysis | **Not evaluated** | Checks are mechanical (format, timing, decode, levels, render errors). No human quality review was recorded beyond viewing screenshots/exports. |
+| Android app on a real phone/tablet (Studio client and Offline mode) | **Not verified on Android hardware** | No Android device or emulator was available. The APK is verified statically (`apksigner verify`, `aapt2 dump badging`, asset/zip listing, Java sources compiled by the build). Offline mode's JavaScript renderer was verified in desktop Chrome (see §2.7), but WebView WebCodecs H.264/AAC encoding, `TextToSpeech.synthesizeToFile` WAV output, MediaStore saving and the Share sheet were not run on Android itself. |
 | Multi-user / authentication / LAN exposure | **Out of scope** | Local single-user server bound to `127.0.0.1`; no auth layer. |
+
+### 2.7 Android Offline mode renderer (v1.1.0) — verified in desktop Chrome; APK statically verified
+
+The Android app (`android/`) gained **Offline mode**: `android/assets/offline.html` + `offline.js` + vendored `mp4-muxer` render a captioned 9:16 MP4 entirely on the phone (phone TextToSpeech → WAV via the Java bridge → WebCodecs H.264 + AAC → MP4 → MediaStore `Downloads/RenderFlow/`). Because no Android device was available, the renderer was exercised in headless Chrome 159 through the Chrome DevTools Protocol, in three configurations:
+
+| Check | Result |
+| --- | --- |
+| Mock-TTS path (`offline.html?mock=1`), 720×1280, 4 lines | PASS — 10.47 s, 1.81 MB. ffprobe: H.264 High yuv420p 720×1280 30/30 fps 314 frames + AAC-LC 48 kHz stereo; `ffmpeg -f null -` decode exit 0; mean volume −21.0 dB. Frames extracted at 2 s / 5 s / end show captions, progress bar, particles and end card. |
+| Mock-TTS path, 1080×1920, 2 lines, Forest theme | PASS — 5.78 s, 1.59 MB. ffprobe: H.264 High 1080×1920 30 fps + AAC-LC 48 kHz stereo; decode exit 0. |
+| Cancel during a 12-line render | PASS — state returns to idle, progress hidden, no result card. |
+| Android bridge path (injected `RenderFlowNative` test double: real WAV bytes chunked via `__rfTtsChunk` at 65 536-char chunks, `offlineBegin/offlineChunk/offlineEnd`, `shareLast`) | PASS — 3 lines, 3 `ttsSpeak` calls, MP4 8.37 s, 1.46 MB, H.264 High 720×1280 30 fps + AAC-LC 48 kHz stereo, decode exit 0; save path `Downloads/RenderFlow/…`; Share button calls `shareLast()`. |
+| TTS engine failure mid-render | PASS — render stops with the engine's message in the error box, nothing saved, result card hidden, script kept. |
+| Missing WebCodecs / missing TTS engine | PASS — feature chips show failures, render button disabled, message explains what to update (no fake video is produced). |
+
+**Not verified:** the same flows on a physical Android device/WebView (see §3) — in particular whether the installed Android System WebView provides H.264/AAC `VideoEncoder`/`AudioEncoder` and what sample rate/format the phone's `TextToSpeech.synthesizeToFile` writes (the JS WAV parser handles RIFF PCM 8/16/24/32-bit and float32 at any rate up to 96 kHz and resamples to 48 kHz, but it was tested with synthetic WAVs, not phone TTS output).
 
 ---
 

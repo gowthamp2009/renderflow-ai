@@ -267,13 +267,27 @@ RenderFlow AI also ships as a native Windows application (Electron shell around 
 
 ## Android App
 
-RenderFlow AI also has an Android app (`android/`, package `ai.renderflow.app`) — a native WebView client for the Studio. The rendering engine itself (Python/Kokoro/Whisper, Chrome/Edge, ffmpeg) stays on your PC, so the Android app connects to a RenderFlow server running on the same Wi-Fi:
+RenderFlow AI also has an Android app (`android/`, package `ai.renderflow.app`) with two modes — it works **without a PC** in Offline mode, and it can act as a portable Studio client for the full engine on your PC:
+
+### Offline mode (no PC, no server, no internet)
+
+Open the app (first launch shows **Use on this phone — Offline mode**; later via overflow menu → **Offline mode (on phone)**), type a script (one line = one spoken sentence + on-screen caption), pick a theme, narration speed, 720p or 1080p and optional music bed, then tap **Render video on this phone**.
+
+- **Narration:** the phone's own Android TextToSpeech engine reads each line. The app saves each utterance as WAV (`TextToSpeech.synthesizeToFile`), streams the audio to the renderer and mixes it with a synthesized chord-pad + arpeggio music bed.
+- **Video:** an animated 9:16 canvas (720×1280 or 1080×1920, 30 fps) draws a themed gradient scene with floating particles, kinetic word-highlighted captions, line counter, progress bar and an end card. Frames are encoded to H.264 and audio to AAC with WebCodecs inside the app's WebView, then muxed into an MP4 by the bundled [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) (MIT).
+- **Output:** saved to `Downloads/RenderFlow/RenderFlow-Offline-<timestamp>.mp4` on Android 10+ (MediaStore, no storage permission needed); on Android 7–9 it goes to `Downloads/RenderFlow/` when storage permission is granted, otherwise the app's external files folder. The result card previews the video and offers **Share**.
+- **Requirements:** Android 7.0+ with a recent **Android System WebView** (WebCodecs H.264/AAC encoding) and an installed text-to-speech engine (e.g. Google Speech Services with an offline English voice). If the WebView or TTS engine is missing, the page says exactly what to update — it never fakes a render.
+- **Scope, honestly:** Offline mode produces a real, captioned "talking-card" video rendered entirely on the phone. The full RenderFlow engine (Kokoro voices, Whisper word sync, AI storyboards, headless-Chrome 3D scenes, ffmpeg verification) is too large to run in an APK and still runs on the PC. Use Studio mode below for those videos.
+
+### Studio mode (full engine on your PC)
+
+In Studio mode the rendering engine itself (Python/Kokoro/Whisper, Chrome/Edge, ffmpeg) stays on your PC, and the Android app connects to a RenderFlow server running on the same Wi-Fi:
 
 1. On the PC, in the repo, start the server reachable on your local network: double-click `start-lan.cmd` (or run `$env:HOST='0.0.0.0'; npm start`). It prints your PC's Wi-Fi address and keeps running while you use the phone app. Allow Node.js through Windows Firewall if prompted. The desktop app is a single-PC shell and does not open LAN access by itself.
 2. Build or download the APK: `npm run android:dist` produces `release/RenderFlow-AI-<version>.apk` (requires a JDK 17+ and Android SDK build-tools/platform, or let the script bootstrap a portable toolchain with `--bootstrap`). Prebuilt APKs are attached to the GitHub Releases.
-3. Install the APK on the phone/tablet, enter your PC's Wi-Fi address (`http://<PC-IP>:8787`) on the setup screen, and the Studio opens in the app. The address is remembered; change it any time from the overflow menu → **Server settings**.
+3. Install the APK on the phone/tablet, enter your PC's Wi-Fi address (`http://<PC-IP>:8787`) on the setup screen (or pick it later from the overflow menu → **Server settings**), and the Studio opens in the app. The address is remembered.
 
-The app supports file uploads (script text/images from the device), export downloads (saved to `Downloads/RenderFlow/` on Android 10+), back-button navigation, and a friendly "can't reach server" screen with retry. It needs no account and no internet connection beyond your own Wi-Fi.
+The app supports file uploads (script text/images from the device), export downloads (saved to `Downloads/RenderFlow/` on Android 10+), back-button navigation, and a friendly "can't reach server" screen with retry and a shortcut to Offline mode. It needs no account and no internet connection beyond your own Wi-Fi (or none at all in Offline mode).
 
 ## Documentation
 

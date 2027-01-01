@@ -52,10 +52,18 @@
     </div>
   </div>
 
+  <div class="card" style="border-color: rgba(255,138,61,.35); background: linear-gradient(180deg, rgba(255,138,61,.10), rgba(255,255,255,.03));">
+    <span class="pill">No PC needed</span>
+    <h2>Use on this phone — Offline mode</h2>
+    <p>No computer? Type a script and render a real 9:16 captioned video right here: <b>your phone's own text-to-speech narrates</b> each line, an animated captioned video is drawn and encoded on the phone, and the MP4 is saved to <code>Downloads/RenderFlow/</code>. Works without a PC, server or internet.</p>
+    <button class="connect" onclick="offline()">Open Offline mode</button>
+    <div class="hint">Makes a captioned talking-card video with phone narration and a music bed. The full 3D AI scene engine still runs on your PC — connect below for that.</div>
+  </div>
+
   <div class="card">
     <span class="pill">Connect</span>
-    <h2>Connect to your RenderFlow server</h2>
-    <p>RenderFlow renders on your PC. This app opens the same Studio, projects and renders on your phone or tablet over your Wi-Fi.</p>
+    <h2>Connect to your RenderFlow server on PC</h2>
+    <p>RenderFlow's full engine (Kokoro voices, Whisper word sync, AI storyboards, 3D scenes, ffmpeg) renders on your PC. This app opens the same Studio, projects and renders on your phone or tablet over your Wi-Fi.</p>
     <label for="url">Server address</label>
     <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20:8787">
     <button class="connect" onclick="connect()">Connect</button>
@@ -75,7 +83,7 @@
     <div class="hint">Tip: You can reach the Studio from any browser on the same Wi-Fi at that address too.</div>
   </div>
 
-  <div class="note">No account, no cloud. Your projects, API keys and renders stay on your PC.<br>Rendering needs Python, Chrome/Edge and ffmpeg installed on the PC (see <code>npm run setup</code>).</div>
+  <div class="note">No account, no cloud. Offline videos stay on your phone; server projects, API keys and renders stay on your PC.<br>PC rendering needs Python, Chrome/Edge and ffmpeg installed on the PC (see <code>npm run setup</code>). Offline mode only needs the phone's built-in text-to-speech.</div>
 </div>
 <script>
   var input = document.getElementById('url');
@@ -88,6 +96,9 @@
     var v = (input.value || '').trim();
     if (!v) { try { window.RenderFlowNative.toast('Enter your PC server address first'); } catch (e) {} input.focus(); return; }
     try { window.RenderFlowNative.connect(v); } catch (e) { alert('Native bridge unavailable: ' + e); }
+  }
+  function offline() {
+    try { window.RenderFlowNative.openOffline(); } catch (e) { alert('Native bridge unavailable: ' + e); }
   }
 </script>
 </body>

@@ -1,4 +1,5 @@
-// Builds the RenderFlow AI Android APK (a WebView client for the RenderFlow server on your PC).
+// Builds the RenderFlow AI Android APK: on-phone Offline mode (phone TTS + WebCodecs MP4 renderer)
+// plus the WebView Studio client for the RenderFlow server on your PC.
 //
 // Usage:  node tools/build-android.mjs [--toolchain <dir>] [--bootstrap] [--out <apk>]
 //
